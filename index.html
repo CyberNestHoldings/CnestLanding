@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'unsafe-inline';">
+  <title>CyberNest Holdings - Secure Investment Collective</title>
+  <meta name="description" content="CyberNest is a member-managed investment collective focused on transparent wealth building through diversified assets and cyber security R&D.">
+  <meta property="og:title" content="CyberNest Holdings - Secure Investment Collective">
+  <meta property="og:description" content="Join our member-managed investment collective focused on transparent wealth building and cyber security innovation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="hero">
+    <img src="logo.png" alt="CyberNest Logo" class="logo">
+    <h1>CyberNest Holdings</h1>
+    <p class="tagline">Fortify Your Future — <span id="memberCount">2</span> members strong</p>
+  </header>
+  <div class="scroll-down" aria-hidden="true">&#x25BC;</div>
+  <main id="main" role="main">
+
+    <h2>What is CyberNest?</h2>
+    <p>
+      CyberNest is a member-managed LLC where weekly contributions are pooled and invested transparently, while expanding in Cyber Security R&D. Built on trust, discipline, and group ownership — we invest in dividend ETFs, BTC, and build wealth together.
+    </p>
+  
+    <button class="btn" onclick="toggleInvestments()">About Our investments</button>
+    <div id="investmentDetails" class="investment-details">
+      <div class="investment-row header">
+        <span class="category">Category</span>
+        <span class="allocation">Allocation</span>
+        <span class="focus">Focus</span>
+      </div>
+      <div class="investment-row">
+        <span class="category">Dividend ETFs (JEPQ SCHD)</span>
+        <span class="allocation">50%</span>
+        <span class="focus">Passive income + dividend compounding</span>
+      </div>
+      <div class="investment-row">
+        <span class="category">Commodities (GLD,PDBC)</span>
+        <span class="allocation">20%</span>
+        <span class="focus">Inflation hedge</span>
+      </div>
+      <div class="investment-row">
+        <span class="category">Crypto/DeFi</span>
+        <span class="allocation">15%</span>
+        <span class="focus">Growth + tech exposure</span>
+      </div>
+      <div class="investment-row">
+        <span class="category">Capital Reserve (USD)</span>
+        <span class="allocation">10%</span>
+        <span class="focus">Liquidity + stability</span>
+      </div>
+      <div class="investment-row">
+        <span class="category">Innovation (Labs/Farms/Realty)</span>
+        <span class="allocation">5%</span>
+        <span class="focus">Internal R&D + SaaS development</span>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="goals">
+    <h2>Our Strategy</h2>
+    <ul class="strategy-list">
+      <li>Weekly contributions</li>
+      <li>Transparent dashboards & quarterly updates</li>
+      <li>Target: $10K in 5 years</li>
+      <li>Roles like Treasurer, CIO, Tech Lead</li>
+    </ul>
+  </section>
+
+
+  <section class="actions">
+    <h2>Get Involved</h2>
+    <p>We're currently onboarding long-term aligned members. If you're interested in building collective wealth from the ground up, get in touch:</p>
+    <div class="action-buttons">
+      <a href="#" class="btn" disabled>Contact Us</a>
+      <a href="#" class="btn" disabled>View Onboarding Packet</a>
+    </div>
+  </section>
+
+
+  <div class="sticky-cta">
+    <a class="btn" href="#" disabled>Join CyberNest Now</a>
+  </div>
+
+  </main>
+  <footer>
+    <p>&copy; 2025 CyberNest Holdings | Built by us — for us.</p>
+  </footer>
+
+  <script>
+    // Particle effect
+    const numParticles = 60;
+    for (let i = 0; i < numParticles; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'particle';
+      dot.style.left = Math.random() * 100 + 'vw';
+      dot.style.top = Math.random() * 100 + 'vh';
+      dot.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      dot.style.animationDelay = (Math.random() * 5) + 's';
+      document.body.appendChild(dot);
+    }
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'none';
+          entry.target.offsetHeight; // trigger reflow
+          entry.target.style.animation = '';
+          entry.target.style.animationPlayState = 'running';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(sec => {
+      sec.style.animationPlayState = 'paused';
+      observer.observe(sec);
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Toggle investment details
+    function toggleInvestments() {
+      const box = document.getElementById('investmentDetails');
+      if (box) {
+        box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+      }
+    }
+  </script>
+</body>
+</html>
